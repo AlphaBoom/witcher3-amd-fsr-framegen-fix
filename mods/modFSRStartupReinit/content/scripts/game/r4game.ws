@@ -44,6 +44,10 @@ struct SPostponedPreAttackEvent
 import class CR4Game extends CCommonGame
 {
 	saved var zoneName : EZoneName;		
+	// Keep startup reinitialization on the game object across world changes.
+	private var fsrStartupReinitStarted : bool;
+	private var fsrStartupReinitAt : float;
+	private var fsrStartupRestoreAt : float;
 	private var gamerProfile : W3GamerProfile;
 	private var isDialogOrCutscenePlaying : bool;					
 	private saved var recentDialogOrCutsceneEndGameTime : GameTime;		
@@ -739,8 +743,47 @@ import class CR4Game extends CCommonGame
 		return gamerProfile;
 	}
 
+	private function UpdateFSRStartupReinit()
+	{
+		var config : CInGameConfigWrapper;
+		var now : float;
+
+		if ( fsrStartupRestoreAt > 0.0f )
+		{
+			if ( GetEngineTimeAsSeconds() >= fsrStartupRestoreAt )
+			{
+				fsrStartupRestoreAt = 0.0f;
+				config = (CInGameConfigWrapper)GetInGameConfigWrapper();
+				config.SetVarValue( 'Graphics', 'Virtual_FSRFramegen', "1" );
+			}
+			return;
+		}
+
+		if ( fsrStartupReinitAt <= 0.0f || !thePlayer || IsLoadingScreenVideoPlaying() )
+		{
+			return;
+		}
+
+		now = GetEngineTimeAsSeconds();
+		if ( now < fsrStartupReinitAt )
+		{
+			return;
+		}
+		fsrStartupReinitAt = 0.0f;
+
+		if ( GetFSRFramegenSupported() && GetFSRFramegenEnabled() )
+		{
+			fsrStartupReinitStarted = true;
+			fsrStartupRestoreAt = now + 0.5f;
+			config = (CInGameConfigWrapper)GetInGameConfigWrapper();
+			config.SetVarValue( 'Graphics', 'Virtual_FSRFramegen', "0" );
+		}
+	}
+
 	public function OnTick()
 	{
+		UpdateFSRStartupReinit();
+
 		if(envMgr)
 			envMgr.Update();
 
@@ -843,11 +886,9 @@ import class CR4Game extends CCommonGame
 		
 		theSound.SoundEvent("system_resume");
 
-		// FSR FG's persisted On value can fail to initialize the presentation path.
-		// Reinitialize only when the user already selected FSR FG, after load.
-		if ( thePlayer )
+		if ( !fsrStartupReinitStarted && thePlayer )
 		{
-			thePlayer.AddTimer( 'FSRStartupReinitialize', 2.0f, false );
+			fsrStartupReinitAt = GetEngineTimeAsSeconds() + 2.0f;
 		}
 
 
@@ -1196,6 +1237,8 @@ import class CR4Game extends CCommonGame
 	event OnGameEnded()
 	{
 		var focusModeController : CFocusModeController;
+
+		fsrStartupReinitAt = 0.0f;
 
 		if ( runewordMgr )
 		{

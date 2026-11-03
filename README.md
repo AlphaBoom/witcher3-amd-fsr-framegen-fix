@@ -25,9 +25,10 @@ The Witcher 3/
     └── modFSRStartupReinit/
         ├── README.txt
         └── content/scripts/game/
-            ├── r4game.ws
-            └── player/player.ws
+            └── r4game.ws
 ```
+
+For the v1.0.1 process guard on this branch, build the ZIP using the development instructions below. When upgrading from v1.0.0, remove the old mod folder before extracting the new ZIP.
 
 ## Compatibility and verification
 
@@ -48,11 +49,11 @@ Both mod tests used a fresh game process and loaded directly. FPS varies with th
 
 Two seconds after loading completes, the mod checks whether FSR frame generation is supported and enabled. It uses the game's native settings interface to turn it Off, then On **0.5 seconds later**, across separate frames.
 
-This automatic reinitialization works around the startup issue.
+The mod reinitializes frame generation at most once per game process. World transitions and subsequent loads reuse the same runtime state. The FPS figures above are from v1.0.0.
 
 ## Other mods and game updates
 
-This mod overrides `game/r4game.ws` and `game/player/player.ws`. Mods modifying either file require conflict resolution, for example with Script Merger.
+This mod overrides `game/r4game.ws`. Mods modifying that file require conflict resolution, for example with Script Merger.
 
 The release includes overrides based on 5.01c. After a game update, check compatibility before keeping this mod enabled; old script overrides can conflict with updated game scripts. Original game script hashes are recorded in `build-info.json`.
 

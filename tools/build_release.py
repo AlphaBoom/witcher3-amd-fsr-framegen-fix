@@ -1,7 +1,6 @@
 from pathlib import Path
 import hashlib,json,tempfile,zipfile
 ROOT=Path(__file__).resolve().parents[1]
-NAME='witcher3-amd-fsr-framegen-fix-v1.0.0.zip'
 MOD='mods/modFSRStartupReinit'
 
 def main():
@@ -17,7 +16,8 @@ def main():
     if set(entries)!=expected:
         raise SystemExit('Unexpected distribution files: '+repr(set(entries)^expected))
     out=ROOT/'dist'; out.mkdir(exist_ok=True)
-    archive=out/NAME
+    name='witcher3-amd-fsr-framegen-fix-v'+info['version']+'.zip'
+    archive=out/name
     with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
         for name,data in sorted(entries.items()):
             item=zipfile.ZipInfo(name,(2026,10,29,0,0,0))
@@ -34,10 +34,10 @@ def main():
         extracted={p.relative_to(temp).as_posix():p.read_bytes() for p in Path(temp).rglob('*') if p.is_file()}
         if extracted!=entries: raise SystemExit('Extraction byte comparison failed')
     checksum=hashlib.sha256(archive.read_bytes()).hexdigest()
-    (out/'SHA256SUMS.txt').write_text(checksum+'  '+NAME+'\n',encoding='ascii')
+    (out/'SHA256SUMS.txt').write_text(checksum+'  '+archive.name+'\n',encoding='ascii')
     print('Verified ZIP: '+str(archive))
     print('Entries: '+str(len(entries)))
-    print('Extracted script bytes match both tested files.')
+    print('Extracted script bytes match the tested files.')
     print('SHA256: '+checksum)
 
 if __name__=='__main__': main()
