@@ -1,3 +1,13 @@
+# v1.0.2 — Compatibility with Remastered 5.02
+
+Download **witcher3-amd-fsr-framegen-fix-v1.0.2.zip** below and extract it into the game root. Close the game and remove the old `mods/modFSRStartupReinit` folder first.
+
+- Rebuilt on the 5.02 `game/r4game.ws` (`5.0.0.1145604`). Versions up to v1.0.1 override the 5.01c script and prevent 5.02 from starting.
+- The 5.02 patch did not fix the startup issue; the fix logic is unchanged (once per process, 2 s after load, Off then On 0.5 s later).
+- Tested on 5.02 / DX12 / RX 9060 XT.
+
+适配 5.02：旧版本覆盖的是 5.01c 脚本，会导致 5.02 无法启动；请先移除旧模组文件夹再解压 v1.0.2。5.02 补丁未修复该问题，修复逻辑不变。
+
 # v1.0.0 — AMD FSR Frame Generation Startup Fix
 
 [中文安装说明](https://github.com/AlphaBoom/witcher3-amd-fsr-framegen-fix/blob/main/README.zh-CN.md)

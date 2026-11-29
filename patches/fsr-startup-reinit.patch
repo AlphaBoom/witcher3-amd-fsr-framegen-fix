@@ -11,7 +11,7 @@
  	private var gamerProfile : W3GamerProfile;
  	private var isDialogOrCutscenePlaying : bool;					
  	private saved var recentDialogOrCutsceneEndGameTime : GameTime;		
-@@ -739,8 +743,47 @@
+@@ -751,8 +755,47 @@
  		return gamerProfile;
  	}
  
@@ -59,7 +59,7 @@
  		if(envMgr)
  			envMgr.Update();
  
-@@ -842,6 +885,12 @@
+@@ -854,6 +897,12 @@
  		
  		
  		theSound.SoundEvent("system_resume");
@@ -72,7 +72,7 @@
  
  		
  		if(ShouldProcessTutorial('TutorialStash') && FactsQuerySum("tut_stash_fresh_playthrough") <= 0)
-@@ -1189,6 +1238,8 @@
+@@ -1201,6 +1250,8 @@
  	{
  		var focusModeController : CFocusModeController;
  

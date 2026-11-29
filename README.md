@@ -7,7 +7,7 @@ A local script mod for **The Witcher 3: Wild Hunt — Remastered (DX12)** that a
 ## Download and install
 
 1. Close the game.
-2. Open [Releases](https://github.com/AlphaBoom/witcher3-amd-fsr-framegen-fix/releases/latest) and download **`witcher3-amd-fsr-framegen-fix-v1.0.0.zip`** under **Assets**.
+2. Open [Releases](https://github.com/AlphaBoom/witcher3-amd-fsr-framegen-fix/releases/latest) and download **`witcher3-amd-fsr-framegen-fix-v1.0.2.zip`** under **Assets**.
 3. Extract the ZIP **directly into the game installation root** — the folder containing `bin`, `content`, and `mods` (create `mods` if absent).
 4. Launch the game in **DirectX 12**, keep **AMD FSR Frame Generation enabled**, and load a save. The fix runs automatically about two seconds after loading completes.
 
@@ -28,11 +28,11 @@ The Witcher 3/
             └── r4game.ws
 ```
 
-For the v1.0.1 process guard on this branch, build the ZIP using the development instructions below. When upgrading from v1.0.0, remove the old mod folder before extracting the new ZIP.
+When upgrading from an earlier version, close the game and remove the old `mods/modFSRStartupReinit` folder before extracting the new ZIP. Versions up to v1.0.1 are built on 5.01c scripts and **prevent the game from starting on 5.02**.
 
 ## Compatibility and verification
 
-**Tested:** Remastered **5.01c**, DX12 executable `5.0.0.1090142`, Windows, AMD Radeon **RX 9060 XT**.
+**Tested:** Remastered **5.02** (DX12 executable `5.0.0.1145604`, v1.0.2) and **5.01c** (`5.0.0.1090142`, v1.0.0–v1.0.1), Windows, AMD Radeon **RX 9060 XT**. The 5.02 patch did not fix the startup issue.
 
 Observed FPS at the test save:
 
@@ -55,7 +55,7 @@ The mod reinitializes frame generation at most once per game process. World tran
 
 This mod overrides `game/r4game.ws`. Mods modifying that file require conflict resolution, for example with Script Merger.
 
-The release includes overrides based on 5.01c. After a game update, check compatibility before keeping this mod enabled; old script overrides can conflict with updated game scripts. Original game script hashes are recorded in `build-info.json`.
+The release includes overrides based on 5.02. After a game update, check compatibility before keeping this mod enabled; old script overrides can conflict with updated game scripts. Original game script hashes are recorded in `build-info.json`.
 
 ## Uninstall
 

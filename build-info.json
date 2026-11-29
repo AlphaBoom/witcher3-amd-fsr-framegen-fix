@@ -1,14 +1,14 @@
 {
-  "version": "1.0.1",
-  "game_version": "5.01c",
-  "executable_version": "5.0.0.1090142",
+  "version": "1.0.2",
+  "game_version": "5.02",
+  "executable_version": "5.0.0.1145604",
   "tested_gpu": "AMD Radeon RX 9060 XT",
   "renderer": "DX12",
   "base_script_sha256": {
-    "content/content0/scripts/game/r4game.ws": "045cdddff8fff73a68b2c3ea37e8bf6bf2da47c40b2a09dfe82d4fa97548ec9b"
+    "content/content0/scripts/game/r4game.ws": "3343e8e78d6817ff7a8c96a46e387d71efed96f42a69049ccf7dd25f1e05de7c"
   },
   "mod_script_sha256": {
-    "mods/modFSRStartupReinit/content/scripts/game/r4game.ws": "b28e6b7e17f1675f6ec3c03b40b5f1d854b61bd3b0b1b53106b7812a63eca64c"
+    "mods/modFSRStartupReinit/content/scripts/game/r4game.ws": "3bd4383718b77d61f68ece7e72a1d4ed3a2497aa8b5c26bdcf59deaa6bd16eb1"
   },
   "verification": {
     "baseline_fps": "118-119",
@@ -19,6 +19,7 @@
     ],
     "manual_toggle_during_mod_tests": false,
     "cold_start_fps_version": "1.0.0",
-    "process_guard_user_confirmed": true
+    "process_guard_user_confirmed": true,
+    "v1_0_2_user_confirmed_on_5_02": true
   }
 }
